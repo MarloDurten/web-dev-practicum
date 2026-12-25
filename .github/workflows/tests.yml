@@ -1,0 +1,45 @@
+name: Автотесты Практикума
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: 03-ono-tebe-nado
+            project: ono-tebe-nado
+          - dir: 04-posmotri-v-okno
+            project: posmotri-v-okno-fd
+    name: ${{ matrix.project }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Keep only the tested project in the workspace root
+        run: |
+          cp -r "${{ matrix.dir }}" "$RUNNER_TEMP/project"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$RUNNER_TEMP/project/." .
+      - name: Load SourceCraft test action
+        shell: bash
+        run: |
+          set -euo pipefail
+          GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/false \
+            git -c credential.helper= -c http.extraHeader= clone --quiet \
+              --branch main --single-branch --depth 1 \
+              https://git.sourcecraft.dev/practicum/test-project-action.git .github/actions/test-project-action
+      - name: Tests
+        uses: ./.github/actions/test-project-action
+        with:
+          project: ${{ matrix.project }}
