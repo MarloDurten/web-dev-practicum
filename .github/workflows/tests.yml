@@ -20,6 +20,8 @@ jobs:
             project: ono-tebe-nado
           - dir: 04-posmotri-v-okno
             project: posmotri-v-okno-fd
+          - dir: 05-slozhno-sosredotochitsya
+            project: slozhno-sosredotochitsya-fd
     name: ${{ matrix.project }}
     steps:
       - name: Checkout repository
