@@ -1,0 +1,264 @@
+ul {
+  list-style: none;
+}
+
+.link {
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.link_underlined {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  opacity: 0.6;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  min-height: 293px;
+  padding: 95px 50px;
+  font-size: 18px;
+}
+
+.header__menu {
+  display: flex;
+  gap: 13px;
+  padding-top: 38px;
+}
+
+.header__menu-item::before {
+  content: "•";
+  margin-right: 8px;
+}
+
+.header__logo {
+  width: 148px;
+}
+
+.header__contacts {
+  justify-self: end;
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 240px;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.cover {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 757px;
+  padding: 165px 50px 50px;
+  color: #fff;
+  background: url(../images/cover.jpg) center / cover no-repeat;
+}
+
+.cover::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(0 0 0 / 60%);
+}
+
+.cover__title {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 100px;
+  line-height: 115px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+
+.cover__word_align_center {
+  text-align: center;
+}
+
+.cover__word_align_right {
+  text-align: right;
+}
+
+.cover__description {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.cover__subtitle {
+  line-height: 28px;
+}
+
+.cover__button {
+  width: 256px;
+  height: 51px;
+  border: 1px solid #fff;
+  padding: 0;
+  color: inherit;
+  font: 500 22px Raleway, sans-serif;
+  text-transform: uppercase;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cover__button:hover {
+  color: #000;
+  background-color: #fff;
+}
+
+.cover__button:active {
+  opacity: 0.6;
+}
+
+.section-title {
+  font-size: 40px;
+  line-height: 47px;
+  text-transform: uppercase;
+}
+
+.lots {
+  padding: 180px 24px 0;
+}
+
+.lots__title {
+  padding-left: 40px;
+}
+
+.lots__list {
+  display: flex;
+  gap: 25px;
+  margin-top: 27px;
+}
+
+.card {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  width: 334px;
+  min-height: 596px;
+  padding: 48px 40px;
+  color: #fff;
+  background-position: center;
+  background-size: cover;
+}
+
+.card_type_film {
+  background-image: url(../images/card-lot-01.jpg);
+}
+
+.card_type_book {
+  background-image: url(../images/card-lot-02.jpg);
+}
+
+.card_type_picture {
+  background-image: url(../images/card-lot-03.jpg);
+}
+
+.card__title {
+  font-size: 22px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+
+.card__text {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.lots__more {
+  display: inline-block;
+  margin: 30px 0 0 40px;
+  font-size: 20px;
+  line-height: 25px;
+}
+
+.about {
+  display: flex;
+  align-items: flex-start;
+  gap: 72px;
+  padding: 153px 24px 180px 71px;
+}
+
+.about__logo {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background-color: #000;
+}
+
+.about__logo-image {
+  width: 148px;
+}
+
+.about__content {
+  width: 693px;
+  padding-top: 101px;
+}
+
+.about__text {
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.about__text_place_first {
+  margin-top: 100px;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  min-height: 180px;
+  padding: 0 50px 60px;
+}
+
+.footer__menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 18px;
+  line-height: 21px;
+}
+
+.footer__socials {
+  display: flex;
+  justify-self: end;
+  gap: 48px;
+}
+
+.footer__social {
+  display: block;
+  width: 48px;
+  height: 48px;
+  transition: opacity 0.3s ease;
+}
+
+.footer__social:hover {
+  opacity: 0.6;
+}
