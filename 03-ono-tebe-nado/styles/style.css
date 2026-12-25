@@ -21,7 +21,7 @@ ul {
   grid-template-columns: 1fr auto 1fr;
   align-items: start;
   min-height: 293px;
-  padding: 95px 50px;
+  padding: 95px 50px 0;
   font-size: 18px;
 }
 
@@ -32,12 +32,24 @@ ul {
 }
 
 .header__menu-item::before {
-  content: "•";
-  margin-right: 8px;
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background-color: currentcolor;
+  vertical-align: middle;
 }
 
 .header__logo {
   width: 148px;
+}
+
+.header__logo-image {
+  display: block;
+  height: 105px;
+  object-fit: contain;
 }
 
 .header__contacts {
